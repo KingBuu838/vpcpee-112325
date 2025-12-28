@@ -1,0 +1,80 @@
+class 7 (12/23/25) - Tuesday
+week 16 (Armageddon prep): VPC Peering
+
+goal = Configure EC2s between 2 regions/accounts to communicate with each other
+
+What is VPC Peering
+A networking connection between two VPCs that enables you to route traffic between them privately using private IPv4 addresses or IPv6 addresses. Instances in either VPC can communicate with each other as if they are within the same network.
+
+VPC Peering is for testing
+
+Zero Trust
+These principles are the core of Zero Trust. Instead of believing everything behind the corporate firewall is safe, the Zero Trust model assumes breach and verifies each request as though it originated from an uncontrolled network. Regardless of where the request originates or what resource it accesses, the Zero Trust model teaches us to "never trust, always verify."
+
+Keyword: Least Privilege
+
+VPC Sao Paulo
+10.30.0.0/16
+
+10.80.1.0/24
+10.80.2.0/24
+10.80.3.0/24
+
+
+10.80.11.0/24
+10.80.12.0/24
+10.80.13.0/24
+
+VPC Spain
+10.83.0.0/16
+
+10.83.1.0/24
+10.83.2.0/24
+10.83.3.0/24
+
+10.83.11.0/24
+10.83.12.0/24
+10.83.13.0/24
+
+Click OP VPC Peering
+
+Go to VPC an click on Peering connections
+Click on Create peering connection
+
+Peering connection settings setup
+Name it 
+VPC ID (Requester)
+Select a VPC 
+
+Select another VPC to peer with 
+Account
+My account
+another account
+choose which one you are doing
+
+Region
+This Region
+Another Region
+
+VPC ID (Accepter)
+select the VPC
+
+click on create peering connection
+
+the accepter will receive an action to accept the peering request
+Accept, once it has been accepted the route table must be change
+
+go to route tables click on the route and edit routes
+click on add route 
+the requester puts in the accepters address and vice versa and in the CIDR Block  Destination 
+beside that choose Peering Connection in the dropdown
+and choose pcx = peer connection number in the box below that one
+click on save changes
+do it for both public and private routes
+repeat this process for how many routes need it 
+
+Once that is complete make sure the SG is set up pinging ICMP in inbound rules
+go to the instance click on it and click on connect then click on connect again
+once in the console ping the private ip of each others instance.  
+If it does it was a success
+
